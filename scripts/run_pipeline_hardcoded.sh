@@ -1,4 +1,9 @@
 #!/bin/bash
+# RealStats pipeline with the statistics of the paper.
+# v2 defaults: exact ECDFs, selection on 30% of the reference images (ECDFs on the rest),
+# level-specific calibration check, per-batch noise seeding (new cache directories).
+# Add --noise_seeding legacy to reuse v1 statistic caches; see scripts/reproduce_v1_hardcoded.sh
+# for the exact v1 behaviour. A JSON report is written to $LOGS_DIR/realstats_report.json.
 
 # Base directory for logs
 LOGS_BASE_DIR="logs"

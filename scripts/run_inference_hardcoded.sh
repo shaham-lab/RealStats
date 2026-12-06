@@ -1,4 +1,9 @@
 #!/bin/bash
+# Inference with a fixed group of statistics.
+# The ECDFs exclude the images that pipeline.py used for selection (--selection split, the
+# default, recomputes the same split from the image paths). For keys selected by a v1 run on
+# all reference images, add "--selection reuse --num_candidates <M>" (the certificate then
+# pays a union bound over the M candidates), or --legacy for the exact v1 behaviour.
 
 # Base directory for logs
 LOGS_BASE_DIR="logs"

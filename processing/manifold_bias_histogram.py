@@ -1,3 +1,5 @@
+import os
+
 import torch
 import pandas as pd
 from pathlib import Path
@@ -35,11 +37,26 @@ class PathBasedStatistic(BaseHistogram):
         return results
 
 
-class LatentNoiseCriterionOriginal(PathBasedStatistic):
-    """Loads pre-computed Latent Noise Criterion scores from disk."""
+#: Environment variable read by LatentNoiseCriterionOriginal (set by --latent_noise_csv).
+SCORES_CSV_ENV = "LATENT_NOISE_CRITERION_ORIGINAL_CSV"
+#: Scores released with RealStats, used when neither an argument nor the variable is given.
+DEFAULT_SCORES_CSV = Path(__file__).resolve().parent.parent / "reproducibility" / "manifold_bias_criterion.csv"
 
-    def __init__(self, scores_csv):
+
+class LatentNoiseCriterionOriginal(PathBasedStatistic):
+    """Loads pre-computed Latent Noise Criterion (manifold bias) scores from disk.
+
+    The CSV must have the columns ``image_path`` and ``criterion``; ``image_path`` must match
+    the paths produced by the datasets (``data/RealStatsDataset/<dataset_name>/<path>``).
+    The CSV is taken from, in order: the ``scores_csv`` argument, the environment variable
+    ``LATENT_NOISE_CRITERION_ORIGINAL_CSV`` (set by ``--latent_noise_csv``), and the file
+    ``reproducibility/manifold_bias_criterion.csv`` released with RealStats. (v1 required the
+    argument but the statistics registry called the class without it.)
+    """
+
+    def __init__(self, scores_csv=None):
         super().__init__()
+        scores_csv = scores_csv or os.environ.get(SCORES_CSV_ENV) or DEFAULT_SCORES_CSV
         self.scores_csv = Path(scores_csv).expanduser().resolve()
         if not self.scores_csv.exists():
             raise FileNotFoundError(f"Could not find CSV with scores at {self.scores_csv}")

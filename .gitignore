@@ -12,3 +12,7 @@ pkls/
 configs/
 experiments_and_figure_utils/
 histograms_stats/
+# v2
+outputs/
+.pytest_cache/
+*.egg-info/

@@ -1,3 +1,15 @@
+"""Utilities of RealStats v1.
+
+The statistical functions in this module (``compute_cdf``, ``compute_chi2_and_corr_matrix``,
+``find_largest_independent_group*``, ``perform_ensemble_testing``,
+``finding_optimal_independent_subgroup_deterministic``) are the v1 implementations, kept
+unchanged so that existing scripts keep working. The pipeline now uses the ``realstats``
+package instead; ``RealStatsConfig.legacy()`` reproduces these functions exactly (see
+``tests/test_legacy_equivalence.py``) and ``docs/migration.md`` explains the differences.
+
+``set_seed``, ``remove_nans_from_tests``, ``compute_mean_std_dict`` and ``balanced_testset``
+are still used by the pipeline.
+"""
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import random
 import warnings
